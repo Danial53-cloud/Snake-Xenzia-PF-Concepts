@@ -219,7 +219,7 @@ void teleportStage3()
 void board4()
 {
     // Horizontal obstacle
-    for(int i=0;i<60;i++)      // Row 12, Col 0-59
+    for(int i=0;i<=60;i++)      // Row 12, Col 0-60
     {
         gotoRowCol(12,i);
         cout<<"*";
@@ -233,7 +233,7 @@ void board4()
     }
 
     // Horizontal obstacle
-    for(int i=47;i<60;i++)     // Row 9, Col 47-59
+    for(int i=47;i<=60;i++)     // Row 9, Col 47-60
     {
         gotoRowCol(9,i);
         cout<<"*";
@@ -268,7 +268,7 @@ void board4()
     }
 
     // Vertical obstacle
-    for(int i=12;i<18;i++)     // Col 40, Row 12-17
+    for(int i=12;i<=18;i++)     // Col 40, Row 12-18
     {
         gotoRowCol(i,40);
         cout<<"*";
@@ -279,7 +279,7 @@ bool checkObstacleCollisionStage4()
     // Horizontal line (Row 12, Col 0-59)
     if(snakeRow[0] == 12 &&
        snakeCol[0] >= 0 &&
-       snakeCol[0] <= 59)
+       snakeCol[0] <= 60)
     {
         return true;
     }
@@ -292,10 +292,10 @@ bool checkObstacleCollisionStage4()
         return true;
     }
 
-    // Horizontal line (Row 9, Col 47-59)
+    // Horizontal line (Row 9, Col 47-60)
     if(snakeRow[0] == 9 &&
        snakeCol[0] >= 47 &&
-       snakeCol[0] <= 59)
+       snakeCol[0] <= 60)
     {
         return true;
     }
@@ -332,10 +332,10 @@ bool checkObstacleCollisionStage4()
         return true;
     }
 
-    // Vertical obstacle (Col 40, Row 12-17)
+    // Vertical obstacle (Col 40, Row 12-18)
     if(snakeCol[0] == 40 &&
        snakeRow[0] >= 12 &&
-       snakeRow[0] <= 17)
+       snakeRow[0] <= 18)
     {
         return true;
     }
@@ -345,30 +345,27 @@ bool checkObstacleCollisionStage4()
 void teleportStage4()
 {
     // Left -> Right
-    if(snakeCol[0] == -1 &&
-       snakeRow[0] >= 4)
+    if(snakeCol[0]==0)
     {
-        snakeCol[0] = 59;
+        snakeCol[0] = 60;
     }
 
     // Right -> Left
-    else if(snakeCol[0] == 60 &&
-            snakeRow[0] >= 4)
+    else if(snakeCol[0]==60)
     {
         snakeCol[0] = 0;
     }
 
     // Top -> Bottom (only through openings)
-    else if(snakeRow[0] == -1 &&
-           ((snakeCol[0] >= 4 && snakeCol[0] <= 9) ||
-            (snakeCol[0] >= 45 && snakeCol[0] <= 59)))
+    else if(snakeRow[0]==0 && ((snakeCol[0]>= 4 && snakeCol[0]<=9) ||
+            (snakeCol[0]>=45 && snakeCol[0]<=60)))
     {
         snakeRow[0] = 19;
     }
 
     // Bottom -> Top
-    else if(snakeRow[0] == 20)
+    else if(snakeRow[0]==19)
     {
-        snakeRow[0] = 0;
+        snakeRow[0]=0;
     }
 }

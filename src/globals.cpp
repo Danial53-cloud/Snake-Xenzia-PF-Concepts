@@ -1,7 +1,5 @@
 #include "../include/globals.h"
 
-time_t bonusStartTime;
-
 int snakeRow[MAX_SIZE];
 int snakeCol[MAX_SIZE];
 

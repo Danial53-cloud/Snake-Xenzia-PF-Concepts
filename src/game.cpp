@@ -58,7 +58,7 @@ void showWinScreen()
 }
 void resetGame()
 {
-    score=0;
+    score=800;
 
     snakeLength=3;
 
@@ -70,8 +70,8 @@ void resetGame()
 
     bonusFoodVisible=false;
 
-    stage=1;
-    previousStage=1;
+    stage=4;
+    previousStage=4;
 
     initializeSnake();
 }
