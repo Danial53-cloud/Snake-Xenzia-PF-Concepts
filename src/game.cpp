@@ -77,7 +77,7 @@ void resetGame()
 }
 
 void playGame()
-{
+{ 
     resetGame();
     if(stage==1)
         board();
@@ -207,13 +207,13 @@ else if(stage==4)
             }
 
                  foodEaten++;
-                 if(foodEaten==5)
-                        {
-                            bonusFoodVisible=true;
-                            generateBonusFood();
-                            bonusStartTime=time(0);
-                            foodEaten=0;
-                        }
+                 if(foodEaten >= 5)
+                    {
+                        bonusFoodVisible = true;
+                        generateBonusFood();
+                        bonusStartTime = time(0);
+                        foodEaten = 0;
+                    }
 
                 generateFood();
                 drawFood();
@@ -226,21 +226,24 @@ else if(stage==4)
             score += 25;
             bonusFoodVisible=false;
         }
+
+        if(bonusFoodVisible)
+            {
+                if(time(0) - bonusStartTime >= 5)
+                {
+                    gotoRowCol(bonusFoodRow, bonusFoodCol);
+                    cout << " ";
+
+                    bonusFoodVisible = false;
+                }
+            }
+
         drawFood();
         if(bonusFoodVisible)
             {
                 drawBonusFood();
             }
-            if(bonusFoodVisible)
-                {
-                     bonusStartTime=time(0);
-                    
-                    {
-                        gotoRowCol(bonusFoodRow, bonusFoodCol);
-                        cout << " ";
-                        bonusFoodVisible = false;
-                    }
-                }
+            
         drawSnake();
         drawScore();
         sleep(gameSpeed);

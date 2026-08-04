@@ -93,7 +93,85 @@ else if(stage == 3)
 
     return false;
 }
+bool checkBonusFoodOnObstacle()
+{
+    if(stage == 1)
+        return false;
 
+    else if(stage == 2)
+    {
+        if((bonusFoodRow == 8 || bonusFoodRow == 12) &&
+           bonusFoodCol >= 20 && bonusFoodCol <= 40)
+            return true;
+    }
+
+    else if(stage == 3)
+    {
+        if(bonusFoodCol == 15 && bonusFoodRow >= 0 && bonusFoodRow <= 11)
+            return true;
+
+        if(bonusFoodCol == 30 && bonusFoodRow >= 8 && bonusFoodRow <= 19)
+            return true;
+
+        if(bonusFoodRow == 14 && bonusFoodCol >= 0 && bonusFoodCol <= 14)
+            return true;
+
+        if(bonusFoodRow == 4 && bonusFoodCol >= 30 && bonusFoodCol <= 44)
+            return true;
+
+        // portals
+        if(bonusFoodRow == 5 && bonusFoodCol == 15)
+            return true;
+
+        if(bonusFoodRow == 15 && bonusFoodCol == 30)
+            return true;
+    }
+
+    else if(stage == 4)
+    {
+        if(bonusFoodRow == 12 &&
+           bonusFoodCol >= 0 &&
+           bonusFoodCol <= 60)
+            return true;
+
+        if(bonusFoodRow == 9 &&
+           bonusFoodCol >= 0 &&
+           bonusFoodCol <= 34)
+            return true;
+
+        if(bonusFoodRow == 9 &&
+           bonusFoodCol >= 47 &&
+           bonusFoodCol <= 60)
+            return true;
+
+        if(bonusFoodRow == 0 &&
+           bonusFoodCol >= 0 &&
+           bonusFoodCol <= 3)
+            return true;
+
+        if(bonusFoodRow == 0 &&
+           bonusFoodCol >= 10 &&
+           bonusFoodCol <= 44)
+            return true;
+
+        if(bonusFoodCol == 0 &&
+           bonusFoodRow >= 0 &&
+           bonusFoodRow <= 3)
+            return true;
+
+        if(bonusFoodCol == 30 &&
+           bonusFoodRow >= 0 &&
+           bonusFoodRow <= 8)
+            return true;
+
+        if(bonusFoodCol == 40 &&
+           bonusFoodRow >= 12 &&
+           bonusFoodRow <= 18)
+            return true;
+    }
+
+    return false;
+}
 void generateFood()
 {
     do
@@ -119,8 +197,12 @@ bool checkFood()
 
 void generateBonusFood()
 {
-    bonusFoodRow=rand()%19+1;
-    bonusFoodCol=rand()%59+1;
+    do
+    {
+        bonusFoodRow = rand()%19 + 1;
+        bonusFoodCol = rand()%59 + 1;
+
+    }while(checkBonusFoodOnObstacle());
 }
 void drawBonusFood()
 {

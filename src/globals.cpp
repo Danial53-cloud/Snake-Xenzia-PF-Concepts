@@ -13,6 +13,8 @@ int bonusFoodCol;
 
 bool bonusFoodVisible = false;
 
+time_t bonusStartTime;
+
 int score = 0;
 
 char direction = 'R';
@@ -26,4 +28,3 @@ int foodEaten = 0;
 int stage = 1;
 int previousStage = 1;
 
-time_t bonusStartTime;
