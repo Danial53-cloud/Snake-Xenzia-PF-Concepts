@@ -179,9 +179,13 @@ else if(stage==4)
                         showWinScreen();
                         break;
                     }
-                if(stage!=previousStage)
+               if(stage!=previousStage)
                     {
+                        eraseSnake();
+
                         clearScreen();
+
+                        resetSnakePositionForStage();
 
                         if(stage==1)
                             board();

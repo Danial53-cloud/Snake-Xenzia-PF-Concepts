@@ -3,6 +3,8 @@
 
 void initializeSnake();
 
+void resetSnakePositionForStage();
+
 void drawSnake();
 
 void eraseSnake();

@@ -57,6 +57,39 @@ void drawSnake()
             cout<<".";      // Body
     }
 }
+
+void resetSnakePositionForStage()
+{
+    if(stage == 2)
+    {
+        for(int i = 0; i < snakeLength; i++)
+        {
+            snakeRow[i] = 5;
+            snakeCol[i] = 10 - i;
+        }
+    }
+
+    else if(stage == 3)
+    {
+        for(int i = 0; i < snakeLength; i++)
+        {
+            snakeRow[i] = 2;
+            snakeCol[i] = 5 - i;
+        }
+    }
+
+    else if(stage == 4)
+    {
+        for(int i = 0; i < snakeLength; i++)
+        {
+            snakeRow[i] = 5;
+            snakeCol[i] = 10 - i;
+        }
+    }
+
+    direction = 'R';
+}
+
 void eraseSnake()
 {
     for(int i=0;i<snakeLength;i++)
