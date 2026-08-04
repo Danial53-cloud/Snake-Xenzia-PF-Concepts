@@ -9,6 +9,47 @@ The main purpose of this project is to apply core programming concepts and devel
 The game is developed using C++ and Windows Console functions without using any external game engine.
 
 ---
+---
+
+# 📸 Game Preview
+
+The following screenshots provide a visual overview of the game's interface, gameplay progression, and different stages.
+
+## Main Menu
+
+![Main Menu](assets/Menu.PNG)
+
+---
+
+## Stage 1
+
+![Stage 1](assets/Stage1.PNG)
+
+---
+
+## Stage 2
+
+![Stage 2](assets/Stage2.PNG)
+
+---
+
+## Stage 3
+
+![Stage 3](assets/Stage3.PNG)
+
+---
+
+## Stage 4
+
+![Stage 4](assets/Stage4.PNG)
+
+---
+
+## Final Gameplay
+
+![Final Gameplay](assets/Final.PNG)
+
+---
 
 # 🎯 Project Objectives
 
