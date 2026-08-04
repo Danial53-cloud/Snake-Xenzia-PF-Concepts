@@ -1,0 +1,12 @@
+# Compiled executables
+*.exe
+
+# Object files
+*.o
+*.obj
+
+# Build directories
+build/
+
+# VS Code logs
+.vscode/*.log
